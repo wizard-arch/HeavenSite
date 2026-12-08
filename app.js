@@ -49,7 +49,7 @@ const store = MongoStore.create({
   touchAfter: 24 * 3600,
 })
 
-store.on("error", () => {
+store.on("error", (err) => {
   console.log("ERROR in MONGO SESSION STORE", err);
 })
 
@@ -109,9 +109,9 @@ app.use((err,req,res,next) => {
   res.status(statusCode).render("error.ejs", { err });
 });
 
-app.listen(3000,(req,res) => {
-  console.log("app is listening to port 3000");
-})
+app.listen(process.env.PORT || 3000, () => {
+  console.log("app is listening");
+});
 
 /*
   app.get("/testlisting", async(req,res) => {
